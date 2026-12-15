@@ -13,7 +13,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import cz.utb.pocasi.data.cities
 import cz.utb.pocasi.ui.detail.DetailRoute
-import cz.utb.pocasi.ui.list.ListScreen
+import cz.utb.pocasi.ui.list.ListRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -32,7 +32,7 @@ class MainActivity : ComponentActivity() {
                     val navController = rememberNavController()
                     NavHost(navController, startDestination = ListDestination) {
                         composable<ListDestination> {
-                            ListScreen(cities) { city ->
+                            ListRoute(cities) { city ->
                                 navController.navigate(DetailDestination(city.name, city.latitude, city.longitude))
                             }
                         }
