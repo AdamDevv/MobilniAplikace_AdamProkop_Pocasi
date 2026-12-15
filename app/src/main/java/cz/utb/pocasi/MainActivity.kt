@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
-import cz.utb.pocasi.data.remote.createWeatherApi
 import cz.utb.pocasi.ui.theme.PocasiTheme
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
@@ -32,11 +31,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        val repository = (application as PocasiApplication).weatherRepository
         lifecycleScope.launch {
             try {
                 val latitude = 49.2265
                 val longitude = 17.6707
-                val weather = createWeatherApi().forecast(latitude, longitude).toWeather()
+                val weather = repository.forecast(latitude, longitude)
                 Log.d("Pocasi", """
                     REQUEST:
                     latitude: $latitude
