@@ -1,6 +1,7 @@
 package cz.utb.pocasi
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,7 +12,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.lifecycleScope
 import cz.utb.pocasi.ui.theme.PocasiTheme
+import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +29,26 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
+            }
+        }
+        lifecycleScope.launch {
+            try {
+                val latitude = 49.2265;
+                val longitude = 17.6707;
+                val response = createWeatherApi().testForecastRequest(latitude, longitude)
+                Log.d("Pocasi", """
+                    REQUEST:
+                    latitude: $latitude
+                    longitude: $longitude
+                    
+                    RESPONSE:
+                    elevation: ${response.elevation}m
+                    timezone: ${response.timezone}
+                """.trimIndent())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("Pocasi", "Volání API selhalo", e)
             }
         }
     }
