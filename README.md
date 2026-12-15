@@ -2,7 +2,7 @@
 
 Zápočtový projekt AK7MT. Aplikace ukazuje aktuální počasí a předpověď na 5 dní pro pár měst nebo pro aktuální polohu.
 
-![Seznam](docs/screenshot-list.png) ![Detail](docs/screenshot-detail.png)
+<img src="docs/screenshot-list.png" alt="Seznam" width="250"> <img src="docs/screenshot-detail.png" alt="Detail" width="250">
 
 ## Funkce
 
