@@ -20,18 +20,19 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Composable
-fun DetailRoute(name: String, latitude: Double, longitude: Double) {
+fun DetailRoute(name: String, latitude: Double, longitude: Double, onBack: () -> Unit) {
     val app = LocalContext.current.applicationContext as PocasiApplication
     val model: DetailViewModel = viewModel(factory = viewModelFactory {
         initializer { DetailViewModel(app.weatherRepository, latitude, longitude) }
     })
     val ui by model.ui.collectAsStateWithLifecycle()
-    DetailScreen(name, ui, model::load)
+    DetailScreen(name, ui, model::load, onBack)
 }
 
 @Composable
-fun DetailScreen(name: String, ui: DetailUiState, onRetry: () -> Unit) {
+fun DetailScreen(name: String, ui: DetailUiState, onRetry: () -> Unit, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        TextButton(onClick = onBack, contentPadding = PaddingValues(0.dp)) { Text("← Back") }
         Text(name, style = MaterialTheme.typography.headlineMedium)
         when (ui) {
             is DetailUiState.Loading -> CircularProgressIndicator()
