@@ -9,6 +9,7 @@ import com.google.android.gms.location.Priority
 import cz.utb.pocasi.data.City
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
 
 class LocationRepository(private val context: Context) {
     private val client = LocationServices.getFusedLocationProviderClient(context)
@@ -16,9 +17,10 @@ class LocationRepository(private val context: Context) {
     suspend fun currentLocation(): City? {
         val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
         if (!granted) return null
-        val location = withTimeoutOrNull(10_000) {
+        val location = client.lastLocation.await() ?: withTimeoutOrNull(10_000.milliseconds) {
             client.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null).await()
-        } ?: client.lastLocation.await() ?: return null
+        } ?: return null
         return City("My location", location.latitude, location.longitude)
     }
 }
+
