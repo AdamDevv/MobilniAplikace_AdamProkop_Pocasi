@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
+import cz.utb.pocasi.data.remote.createWeatherApi
 import cz.utb.pocasi.ui.theme.PocasiTheme
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
@@ -33,17 +34,17 @@ class MainActivity : ComponentActivity() {
         }
         lifecycleScope.launch {
             try {
-                val latitude = 49.2265;
-                val longitude = 17.6707;
-                val response = createWeatherApi().testForecastRequest(latitude, longitude)
+                val latitude = 49.2265
+                val longitude = 17.6707
+                val weather = createWeatherApi().forecast(latitude, longitude).toWeather()
                 Log.d("Pocasi", """
                     REQUEST:
                     latitude: $latitude
                     longitude: $longitude
-                    
+
                     RESPONSE:
-                    elevation: ${response.elevation}m
-                    timezone: ${response.timezone}
+                    now: ${weather.temperature} °C, wind ${weather.windSpeed} km/h, ${weather.description}
+                    days: ${weather.days.joinToString("\n") { "${it.date}: ${it.min} až ${it.max} °C, ${it.description}" }}
                 """.trimIndent())
             } catch (e: CancellationException) {
                 throw e
