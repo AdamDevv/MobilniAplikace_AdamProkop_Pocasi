@@ -18,7 +18,7 @@ class LocationRepository(private val context: Context) {
         val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
         if (!granted) return null
         val location = client.lastLocation.await() ?: withTimeoutOrNull(10_000.milliseconds) {
-            client.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null).await()
+            client.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).await()
         } ?: return null
         return City("My location", location.latitude, location.longitude)
     }
